@@ -35,7 +35,7 @@ interface MailchimpTemplate {
 }
 
 interface MailchimpTemplateContent {
-  html: string;
+  html?: string;
   plain_text?: string;
 }
 
@@ -153,13 +153,14 @@ export class MailchimpProvider extends BaseProvider {
       const data = templateResponse.data;
       const content = contentResponse.data;
 
-      const result: TemplateResult = {
+      return {
         success: true,
         template: {
           id: data.id,
           name: data.name,
           subject: '', // Mailchimp templates don't have subject at template level
-          html: content.html,
+          html: content.html ?? '',
+          text: content.plain_text,
           metadata: {
             type: data.type,
             category: data.category,
@@ -171,12 +172,6 @@ export class MailchimpProvider extends BaseProvider {
           },
         },
       };
-
-      if (content.plain_text) {
-        result.template.text = content.plain_text;
-      }
-
-      return result;
     } catch (error) {
       return {
         success: false,
