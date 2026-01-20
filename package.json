@@ -1,19 +1,50 @@
 {
   "name": "esp-sync",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
   "scripts": {
     "build": "tsc",
     "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
+    "typecheck": "tsc --noEmit",
     "prepublishOnly": "npm run build"
   },
-  "keywords": [],
+  "keywords": [
+    "email",
+    "template",
+    "esp",
+    "sendgrid",
+    "klaviyo",
+    "mandrill",
+    "mailchimp",
+    "brevo",
+    "sendinblue",
+    "amazon-ses",
+    "aws-ses"
+  ],
   "author": "",
   "license": "ISC",
-  "description": "",
+  "description": "Sync email templates to multiple Email Service Providers",
+  "peerDependencies": {
+    "@aws-sdk/client-sesv2": "^3.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@aws-sdk/client-sesv2": {
+      "optional": true
+    }
+  },
   "devDependencies": {
+    "@aws-sdk/client-sesv2": "^3.971.0",
     "@types/jest": "^30.0.0",
     "@types/node": "^25.0.9",
     "jest": "^30.2.0",

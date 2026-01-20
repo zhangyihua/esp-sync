@@ -1,6 +1,11 @@
 import type { EmailTemplate } from '../types/index.js';
+import { ValidationError } from '../errors/index.js';
 
 export class TemplateValidator {
+  /**
+   * Validate an email template
+   * @throws {ValidationError} if validation fails
+   */
   public static validate(template: EmailTemplate): void {
     const errors: string[] = [];
 
@@ -22,7 +27,7 @@ export class TemplateValidator {
     }
 
     if (errors.length > 0) {
-      throw new Error(`Validation failed: ${errors.join(', ')}`);
+      throw new ValidationError(errors);
     }
   }
 }
